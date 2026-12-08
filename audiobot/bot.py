@@ -9,7 +9,7 @@ logger = logging.getLogger('bot')
 logger.setLevel(logging.INFO)
 
 telegram = settings.Telegram()
-bot = telebot.AsyncTeleBot(telegram.token)
+bot = telebot.TeleBot(telegram.token)
 
 
 @bot.message_handler(commands=['ping'])

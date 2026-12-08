@@ -1,6 +1,6 @@
 import logging
 
-from algoliasearch.search_client import SearchClient
+from algoliasearch.search.client import SearchClientSync
 
 from audiobot import settings
 
@@ -10,23 +10,24 @@ logger = logging.getLogger('index')
 logger.setLevel(logging.INFO)
 
 
-def _index() -> object:
-    client = SearchClient.create(ALGOLIA.app, ALGOLIA.token)
-    return client.init_index(ALGOLIA.index)
+def _index() -> SearchClientSync:
+    return SearchClientSync(ALGOLIA.app, ALGOLIA.token)
 
 
-def save(uri: str, text: str) -> str:
+def save(uri: str, text: str) -> object:
     logger.info('Saving: %s', uri)
-    index = _index()
+    client = _index()
     data = {'objectID': uri, 'text': text}
-    result = index.save_object(data)
+    result = client.save_object(ALGOLIA.index, data).to_dict()
     logger.info('Saved: %s', uri)
     return result
 
 
 def search(text: str) -> object:
     logger.info('Searching: %s', text)
-    index = _index()
-    hits = index.search(text)
+    client = _index()
+    hits = client.search_single_index(
+        ALGOLIA.index, {'query': text}
+    ).to_dict()
     logger.info('Searched: %s', text)
     return hits

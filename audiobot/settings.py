@@ -1,20 +1,16 @@
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Telegram(BaseSettings):
     token: str = 'token'
 
-    class Config:
-        env_prefix = 'telegram_'
-        env_file = '.env'
+    model_config = SettingsConfigDict(env_prefix='telegram_', env_file='.env')
 
 
 class Google(BaseSettings):
     bucket: str = 'bucket'
 
-    class Config:
-        env_prefix = 'google_'
-        env_file = '.env'
+    model_config = SettingsConfigDict(env_prefix='google_', env_file='.env')
 
 
 class Algolia(BaseSettings):
@@ -22,6 +18,4 @@ class Algolia(BaseSettings):
     token: str = 'token'
     index: str = 'index'
 
-    class Config:
-        env_prefix = 'algolia_'
-        env_file = '.env'
+    model_config = SettingsConfigDict(env_prefix='algolia_', env_file='.env')
